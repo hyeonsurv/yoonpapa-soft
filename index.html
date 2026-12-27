@@ -1,7 +1,21 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-lang="ko">
 <head>
 <meta charset="utf-8">
+<script>
+(function () {
+  var lang = '';
+  try { lang = localStorage.getItem('yoonpapa.lang') || ''; } catch (e) {}
+  if (lang !== 'ko' && lang !== 'en' && lang !== 'ja') {
+    var nav = (navigator.language || '').toLowerCase();
+    if (nav.indexOf('ja') === 0) lang = 'ja';
+    else if (nav.indexOf('en') === 0) lang = 'en';
+    else lang = 'ko';
+  }
+  document.documentElement.lang = lang;
+  document.documentElement.setAttribute('data-lang', lang);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>윤파파소프트 — 직접 쓰려고 만드는 생활 앱들</title>
 <meta name="description" content="직접 쓰려고 만드는 생활 앱들 — 매실 · 얼굴고정움짤생성기 · 대추 · 오이 · 왜 내가냄? · 달랑">
@@ -63,7 +77,33 @@ a{color:inherit;text-decoration:none}
 img{display:block}
 ::selection{background:#DDEEDF}
 
-.page{width:100%;max-width:460px;margin:0 auto;padding:32px 20px 36px}
+.page{position:relative;width:100%;max-width:460px;margin:0 auto;padding:32px 20px 36px}
+
+/* ── 언어 전환 ── */
+.lang{
+  position:absolute;top:6px;right:14px;
+  display:flex;align-items:center;gap:1px;
+  font-size:11.5px;font-weight:600;line-height:1;letter-spacing:.02em;
+}
+.lang button{
+  appearance:none;-webkit-appearance:none;background:none;border:0;margin:0;padding:5px 6px;border-radius:7px;
+  font:inherit;color:var(--muted);cursor:pointer;
+  transition:color .16s ease, background-color .16s ease;
+}
+.lang button:hover{color:var(--ink-2)}
+.lang button[aria-pressed="true"]{color:var(--green-ink);background:#E2F0E5}
+.lang .sep{color:var(--line-strong);user-select:none}
+.lang button:focus-visible{outline:2px solid var(--green);outline-offset:1px;border-radius:7px}
+
+/* ── 언어별 표시 ── */
+html[data-lang="ko"] .apps[data-lang-panel="en"],
+html[data-lang="ko"] .apps[data-lang-panel="ja"],
+html[data-lang="en"] .apps[data-lang-panel="ko"],
+html[data-lang="en"] .apps[data-lang-panel="ja"],
+html[data-lang="ja"] .apps[data-lang-panel="ko"],
+html[data-lang="ja"] .apps[data-lang-panel="en"]{display:none}
+html[data-lang="en"] [data-only-lang="ko"],
+html[data-lang="ja"] [data-only-lang="ko"]{display:none}
 
 /* ── 헤더 ── */
 .hero{display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -150,27 +190,40 @@ a.card:hover .arrow{color:var(--green);transform:translateX(2px)}
 
 /* ── 푸터 ── */
 .footer{margin-top:20px;text-align:center;font-size:12px;line-height:1.5;color:var(--muted);letter-spacing:0}
+.foot-link{margin:6px 0 0;font-size:11.5px}
+.foot-link a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--line-strong);transition:color .16s ease}
+.foot-link a:hover{color:var(--green)}
 
 a:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:12px}
 .social:focus-visible{border-radius:999px}
 
 @media (min-width:640px){
   .page{padding-top:28px;padding-bottom:32px}
+  .lang{top:2px}
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important}
 }
 </style>
+<noscript><style>.lang{display:none}</style></noscript>
 </head>
 <body>
 <main class="page">
 
+  <nav class="lang" aria-label="언어" data-i18n-aria="langNav">
+    <button type="button" data-set-lang="ko" aria-pressed="true">KO</button>
+    <span class="sep" aria-hidden="true">|</span>
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    <span class="sep" aria-hidden="true">|</span>
+    <button type="button" data-set-lang="ja" aria-pressed="false">JA</button>
+  </nav>
+
   <header class="hero">
     <div class="mark" aria-hidden="true"><span>윤</span></div>
-    <h1>윤파파소프트</h1>
-    <p class="tagline">직접 쓰려고 만드는 생활 앱들</p>
+    <h1 data-i18n="brand">윤파파소프트</h1>
+    <p class="tagline" data-i18n="tagline">직접 쓰려고 만드는 생활 앱들</p>
 
-    <nav class="socials" aria-label="소셜 링크">
+    <nav class="socials" aria-label="소셜 링크" data-i18n-aria="socials">
       <a class="social" href="https://www.instagram.com/yoonpapa.soft/" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
         Instagram
@@ -181,12 +234,12 @@ a:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:
       </a>
       <a class="social" href="https://blog.naver.com/hyeonsurv" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.273 12.845 7.376 0H0v24h7.726V11.156L16.624 24H24V0h-7.727v12.845Z"/></svg>
-        블로그
+        <span data-i18n="blog">블로그</span>
       </a>
     </nav>
   </header>
 
-  <section class="apps" aria-label="앱">
+  <section class="apps" data-lang-panel="ko" aria-label="앱">
 
     <div class="feature">
       <a class="card card--featured" href="https://play.google.com/store/apps/details?id=com.hyeonsurv.maesil" target="_blank" rel="noopener">
@@ -261,15 +314,200 @@ a:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:
           <span class="name">달랑</span>
           <span class="pill pill--soon">출시 준비 중</span>
         </h2>
-        <p class="desc">내 사진으로 만드는 아크릴 키링</p>
+        <p class="desc">최애로 나만의 키링 만들기</p>
         <p class="meta">한국어 · 영어 · 일본어 지원</p>
       </div>
     </article>
 
   </section>
 
-  <footer class="footer">© 2026 윤파파소프트</footer>
+  <section class="apps" data-lang-panel="en" aria-label="Apps">
+
+    <div class="feature">
+      <a class="card card--featured" href="https://play.google.com/store/apps/details?id=com.hyeonsurv.maesil&amp;hl=en" target="_blank" rel="noopener">
+        <img class="icon" src="assets/maesil.png" width="60" height="60" alt="Maesil app icon">
+        <div class="body">
+          <h2 class="title">
+            <span class="name">Maesil</span>
+            <span class="pill pill--lead">Main</span>
+          </h2>
+          <p class="desc">Send phone photos straight to your PC over Wi-Fi</p>
+        </div>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+      <div class="sub">
+        <a href="https://hyeonsurv.github.io/maesil.github.io/" target="_blank" rel="noopener">
+          Windows PC app · Guide
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <a class="card" href="https://play.google.com/store/apps/details?id=com.babygrowth.app&amp;hl=en" target="_blank" rel="noopener">
+      <img class="icon" src="assets/faceanchor.png" width="54" height="54" alt="FaceAnchor app icon">
+      <div class="body">
+        <h2 class="title"><span class="name">FaceAnchor</span></h2>
+        <p class="desc">Auto eye-align photo timelapse maker</p>
+      </div>
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+
+    <article class="card card--soon" aria-label="Dalang — Coming soon">
+      <img class="icon" src="assets/dalang.png" width="54" height="54" alt="Dalang app icon">
+      <div class="body">
+        <h2 class="title">
+          <span class="name">Dalang</span>
+          <span class="pill pill--soon">Coming soon</span>
+        </h2>
+        <p class="desc">DIY Photo Keyrings</p>
+      </div>
+    </article>
+
+    <article class="card card--soon" aria-label="WhyPay — Coming soon">
+      <img class="icon" src="assets/whypay.png" width="54" height="54" alt="WhyPay app icon">
+      <div class="body">
+        <h2 class="title">
+          <span class="name">WhyPay</span>
+          <span class="pill pill--soon">Coming soon</span>
+        </h2>
+        <p class="desc">Split bills cleanly offline</p>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="apps" data-lang-panel="ja" aria-label="アプリ">
+
+    <div class="feature">
+      <a class="card card--featured" href="https://play.google.com/store/apps/details?id=com.hyeonsurv.maesil&amp;hl=ja" target="_blank" rel="noopener">
+        <img class="icon" src="assets/maesil.png" width="60" height="60" alt="Maesil アプリアイコン">
+        <div class="body">
+          <h2 class="title">
+            <span class="name">Maesil</span>
+            <span class="pill pill--lead">メイン</span>
+          </h2>
+          <p class="desc">スマホ写真を自宅Wi-FiでPCへ直接転送</p>
+        </div>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+      <div class="sub">
+        <a href="https://hyeonsurv.github.io/maesil.github.io/" target="_blank" rel="noopener">
+          PC版 · ガイドを見る
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <a class="card" href="https://play.google.com/store/apps/details?id=com.babygrowth.app&amp;hl=ja" target="_blank" rel="noopener">
+      <img class="icon" src="assets/faceanchor.png" width="54" height="54" alt="FaceAnchor 顔固定GIF アプリアイコン">
+      <div class="body">
+        <h2 class="title"><span class="name">FaceAnchor 顔固定GIF</span></h2>
+        <p class="desc">目の位置を揃えて成長動画を作成</p>
+      </div>
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+
+    <article class="card card--soon" aria-label="ゆらり — 公開準備中">
+      <img class="icon" src="assets/dalang.png" width="54" height="54" alt="ゆらり アプリアイコン">
+      <div class="body">
+        <h2 class="title">
+          <span class="name">ゆらり</span>
+          <span class="pill pill--soon">公開準備中</span>
+        </h2>
+        <p class="desc">推しキーホルダー作り</p>
+      </div>
+    </article>
+
+    <article class="card card--soon" aria-label="割り勘メモ WhyPay — 公開準備中">
+      <img class="icon" src="assets/whypay.png" width="54" height="54" alt="割り勘メモ WhyPay アプリアイコン">
+      <div class="body">
+        <h2 class="title">
+          <span class="name">割り勘メモ WhyPay</span>
+          <span class="pill pill--soon">公開準備中</span>
+        </h2>
+        <p class="desc">オフラインで使える割り勘アプリ</p>
+      </div>
+    </article>
+
+  </section>
+
+  <footer class="footer">
+    <span data-i18n="footer">© 2026 윤파파소프트</span>
+    <p class="foot-link" data-only-lang="ko"><a href="ai-studio-guide.pdf" target="_blank" rel="noopener">1인 AI 앱 스튜디오 세팅 가이드 (PDF)</a></p>
+  </footer>
 </main>
+
+<script>
+(function () {
+  var COPY = {
+    ko: {
+      title: '윤파파소프트 — 직접 쓰려고 만드는 생활 앱들',
+      description: '직접 쓰려고 만드는 생활 앱들 — 매실 · 얼굴고정움짤생성기 · 대추 · 오이 · 왜 내가냄? · 달랑',
+      brand: '윤파파소프트',
+      tagline: '직접 쓰려고 만드는 생활 앱들',
+      blog: '블로그',
+      socials: '소셜 링크',
+      langNav: '언어',
+      footer: '© 2026 윤파파소프트'
+    },
+    en: {
+      title: 'Yoonpapa Soft — Everyday apps I build for my own use',
+      description: 'Everyday apps I build for my own use — Maesil · FaceAnchor · Dalang · WhyPay',
+      brand: 'Yoonpapa Soft',
+      tagline: 'Everyday apps I build for my own use',
+      blog: 'Blog',
+      socials: 'Social links',
+      langNav: 'Language',
+      footer: '© 2026 Yoonpapa Soft'
+    },
+    ja: {
+      title: 'ユンパパソフト — 自分で使うために作る生活アプリ',
+      description: '自分で使うために作る生活アプリ — Maesil · FaceAnchor 顔固定GIF · ゆらり · 割り勘メモ WhyPay',
+      brand: 'ユンパパソフト',
+      tagline: '自分で使うために作る生活アプリ',
+      blog: 'ブログ',
+      socials: 'ソーシャルリンク',
+      langNav: '言語',
+      footer: '© 2026 ユンパパソフト'
+    }
+  };
+  var buttons = document.querySelectorAll('[data-set-lang]');
+
+  function apply(next) {
+    if (next !== 'ko' && next !== 'en' && next !== 'ja') next = 'ko';
+    document.documentElement.lang = next;
+    document.documentElement.setAttribute('data-lang', next);
+    var c = COPY[next];
+    document.title = c.title;
+    var metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', c.description);
+    var i18n = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < i18n.length; i++) {
+      var key = i18n[i].getAttribute('data-i18n');
+      if (c[key] != null) i18n[i].textContent = c[key];
+    }
+    var aria = document.querySelectorAll('[data-i18n-aria]');
+    for (var j = 0; j < aria.length; j++) {
+      var aKey = aria[j].getAttribute('data-i18n-aria');
+      if (c[aKey] != null) aria[j].setAttribute('aria-label', c[aKey]);
+    }
+    for (var k = 0; k < buttons.length; k++) {
+      var active = buttons[k].getAttribute('data-set-lang') === next;
+      buttons[k].setAttribute('aria-pressed', active ? 'true' : 'false');
+    }
+  }
+
+  for (var b = 0; b < buttons.length; b++) {
+    buttons[b].addEventListener('click', function () {
+      var next = this.getAttribute('data-set-lang');
+      apply(next);
+      try { localStorage.setItem('yoonpapa.lang', next); } catch (e) {}
+    });
+  }
+
+  apply(document.documentElement.getAttribute('data-lang') || 'ko');
+})();
+</script>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"윤파파소프트","url":"https://hyeonsurv.github.io/yoonpapa-soft/","sameAs":["https://www.instagram.com/yoonpapa.soft/","https://www.threads.com/@nayoon.steps","https://blog.naver.com/hyeonsurv"]}
