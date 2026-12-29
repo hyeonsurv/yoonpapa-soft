@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>대추 무료 리딤코드 받기 — 윤파파소프트</title>
+<meta name="description" content="부모님 폰 광고 알림 정리 앱 대추 — 선착순 200명 무료 프로모션 코드 받기">
+<meta name="theme-color" content="#F8F7F4">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#F8F7F4;
+  --surface:#FFFFFF;
+  --ink:#1B1A17;
+  --ink-2:#6B675F;
+  --muted:#9A958C;
+  --line:#ECEAE4;
+  --green:#2C7A45;
+  --green-dark:#235F37;
+  --green-soft:#E2F0E5;
+  --red:#B43C2E;
+  --red-soft:#FBEAE8;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{
+  max-width:440px;
+  margin:0 auto;
+  padding:40px 20px 56px;
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:28px 22px 24px;
+  box-shadow:0 8px 28px -18px rgba(27,26,23,.14);
+}
+.badge{
+  display:inline-flex;
+  align-items:center;
+  height:26px;
+  padding:0 10px;
+  border-radius:999px;
+  background:var(--green-soft);
+  color:var(--green-dark);
+  font-size:12px;
+  font-weight:700;
+}
+.badge.soldout{
+  background:var(--red-soft);
+  color:var(--red);
+}
+h1{
+  margin:14px 0 8px;
+  font-size:24px;
+  font-weight:800;
+  letter-spacing:-0.03em;
+  line-height:1.28;
+}
+.desc{
+  margin:0;
+  font-size:15px;
+  color:var(--ink-2);
+  word-break:keep-all;
+}
+.meta{
+  margin-top:16px;
+  padding:12px 14px;
+  border-radius:14px;
+  background:#F6F5F1;
+  font-size:13.5px;
+  color:var(--ink-2);
+}
+.btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-height:52px;
+  margin-top:18px;
+  border:0;
+  border-radius:14px;
+  background:var(--green);
+  color:#fff;
+  font:inherit;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  transition:background-color .15s ease, transform .1s ease;
+  text-decoration:none;
+}
+.btn:hover{background:var(--green-dark)}
+.btn:active{transform:scale(.99)}
+.btn:disabled{
+  background:#CFCBC3;
+  cursor:not-allowed;
+}
+.btn-sub{
+  background:#F1EFEA;
+  color:var(--ink);
+  margin-top:10px;
+  min-height:46px;
+  font-size:14.5px;
+}
+.btn-sub:hover{background:#E6E3DC}
+.code-box{
+  margin-top:18px;
+  padding:16px 14px;
+  border:1.5px dashed #B9CEBE;
+  border-radius:16px;
+  background:#F5FAF6;
+  text-align:center;
+}
+.code-label{
+  font-size:12.5px;
+  color:var(--green-dark);
+  font-weight:600;
+}
+.code-value{
+  margin-top:6px;
+  font-family:'SFMono-Regular',Consolas,monospace;
+  font-size:19px;
+  font-weight:700;
+  letter-spacing:.03em;
+  color:var(--ink);
+  word-break:break-all;
+  user-select:all;
+}
+.hint{
+  margin:14px 0 0;
+  font-size:13px;
+  color:var(--muted);
+  word-break:keep-all;
+}
+.error{
+  margin-top:12px;
+  font-size:13.5px;
+  color:var(--red);
+}
+.hidden{display:none!important}
+.foot{
+  margin-top:18px;
+  text-align:center;
+  font-size:12.5px;
+  color:var(--muted);
+}
+.foot a{
+  color:var(--ink-2);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="card">
+    <span id="statusBadge" class="badge">남은 수량 확인 중...</span>
+    <h1>대추 무료 코드 받기</h1>
+    <p class="desc">부모님 폰에 가득한 광고 알림만 골라 치워 주는 앱 ‘대추’(정가 1,900원 · 광고·구독 없음)입니다. 아래 버튼을 누르면 1회용 무료 코드가 바로 발급됩니다.</p>
+
+    <div class="meta">
+      1인당 1개 발급 · 코드 사용 기간: 2026년 12월 29일 23:00 ~ 2027년 1월 31일 09:00 (KST)<br>
+      리뷰·평점 조건 없이 편하게 쓰시면 됩니다.
+    </div>
+
+    <div id="resultBox" class="code-box hidden">
+      <div class="code-label">발급된 무료 리딤코드</div>
+      <div id="codeValue" class="code-value"></div>
+    </div>
+
+    <button id="claimBtn" class="btn" type="button">무료 코드 1개 받기</button>
+    <button id="copyBtn" class="btn btn-sub hidden" type="button">코드 복사하기</button>
+    <a id="redeemLink" class="btn btn-sub hidden" href="https://play.google.com/redeem" target="_blank" rel="noopener">Play 스토어에 코드 입력하러 가기</a>
+
+    <p id="errorText" class="error hidden"></p>
+    <p class="hint">입력 경로: Play 스토어 앱 → 우측 상단 프로필 → 결제 및 정기 결제 → 프로모션 코드</p>
+  </section>
+
+  <p class="foot">
+    <a href="https://play.google.com/store/apps/details?id=com.hyeonsurv.daechu" target="_blank" rel="noopener">Google Play에서 대추 보기</a> ·
+    <a href="https://hyeonsurv.github.io/yoonpapa-soft/">윤파파소프트</a>
+  </p>
+</main>
+
+<script>
+// ↓ 여기에 Google Apps Script 웹 앱 배포 URL을 넣어 주세요.
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxQYhzO367vMuwT66SbPZwqZS0ZPRxiLlxecWxOC8338jh0hlL5FE7wjRQzO-Py72S1/exec';
+const STORAGE_KEY = 'daechu.insta.claimed.v1';
+const TOKEN_KEY = 'daechu.insta.token.v1';
+
+const badge = document.getElementById('statusBadge');
+const claimBtn = document.getElementById('claimBtn');
+const copyBtn = document.getElementById('copyBtn');
+const redeemLink = document.getElementById('redeemLink');
+const resultBox = document.getElementById('resultBox');
+const codeValue = document.getElementById('codeValue');
+const errorText = document.getElementById('errorText');
+
+function getToken() {
+  try {
+    let t = localStorage.getItem(TOKEN_KEY);
+    if (!t) {
+      t = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + '-' + Math.random().toString(36).slice(2));
+      localStorage.setItem(TOKEN_KEY, t);
+    }
+    return t;
+  } catch (e) {
+    return 'no-storage-' + Date.now();
+  }
+}
+
+function showError(msg) {
+  errorText.textContent = msg;
+  errorText.classList.remove('hidden');
+}
+
+function hideError() {
+  errorText.classList.add('hidden');
+}
+
+function showCode(code) {
+  codeValue.textContent = code;
+  resultBox.classList.remove('hidden');
+  copyBtn.classList.remove('hidden');
+  redeemLink.classList.remove('hidden');
+  claimBtn.textContent = '발급 완료';
+  claimBtn.disabled = true;
+}
+
+function updateBadge(remaining, soldOut) {
+  if (soldOut || remaining === 0) {
+    badge.textContent = '200개 모두 소진 (마감)';
+    badge.classList.add('soldout');
+    if (resultBox.classList.contains('hidden')) {
+      claimBtn.textContent = '준비된 코드가 모두 소진되었습니다';
+      claimBtn.disabled = true;
+    }
+  } else {
+    badge.textContent = '남은 수량 ' + remaining + '개';
+    badge.classList.remove('soldout');
+  }
+}
+
+async function fetchStatus() {
+  if (!SCRIPT_URL || SCRIPT_URL.startsWith('PASTE_')) {
+    badge.textContent = '발급 준비 중';
+    claimBtn.disabled = true;
+    showError('Apps Script 웹 앱 URL 연결 전입니다.');
+    return;
+  }
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) showCode(saved);
+  } catch (e) {}
+
+  try {
+    const res = await fetch(SCRIPT_URL + '?action=status', { cache: 'no-store' });
+    const data = await res.json();
+    if (data && typeof data.remaining === 'number') {
+      updateBadge(data.remaining, data.soldOut);
+    }
+  } catch (e) {
+    badge.textContent = '선착순 200개';
+  }
+}
+
+claimBtn.addEventListener('click', async () => {
+  hideError();
+  claimBtn.disabled = true;
+  claimBtn.textContent = '코드 꺼내는 중...';
+  try {
+    const token = encodeURIComponent(getToken());
+    const res = await fetch(SCRIPT_URL + '?action=claim&token=' + token, { cache: 'no-store' });
+    const data = await res.json();
+    if (data.ok && data.code) {
+      try { localStorage.setItem(STORAGE_KEY, data.code); } catch (e) {}
+      showCode(data.code);
+      if (typeof data.remaining === 'number') updateBadge(data.remaining, data.remaining === 0);
+    } else if (data.soldOut) {
+      updateBadge(0, true);
+    } else {
+      claimBtn.disabled = false;
+      claimBtn.textContent = '무료 코드 1개 받기';
+      showError(data.message || '잠시 후 다시 눌러 주세요.');
+    }
+  } catch (e) {
+    claimBtn.disabled = false;
+    claimBtn.textContent = '무료 코드 1개 받기';
+    showError('네트워크 오류가 났어요. 다시 한 번 눌러 주세요.');
+  }
+});
+
+copyBtn.addEventListener('click', async () => {
+  const text = codeValue.textContent.trim();
+  if (!text) return;
+  try {
+    await navigator.clipboard.writeText(text);
+    copyBtn.textContent = '복사됐습니다!';
+    setTimeout(() => { copyBtn.textContent = '코드 복사하기'; }, 1800);
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    copyBtn.textContent = '복사됐습니다!';
+    setTimeout(() => { copyBtn.textContent = '코드 복사하기'; }, 1800);
+  }
+});
+
+fetchStatus();
+</script>
+</body>
+</html>
